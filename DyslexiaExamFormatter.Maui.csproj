@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-android</TargetFramework>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <ApplicationTitle>Dyslexia Exam Formatter</ApplicationTitle>
+    <ApplicationId>com.school.dyslexiacleaner</ApplicationId>
+
+    <!-- Android paket biçimi -->
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+
+    <!-- Kendi uygulama ikonumuzu kullanıyoruz -->
+    <EnableDefaultAppIcon>false</EnableDefaultAppIcon>
+  </PropertyGroup>
+
+  <!-- NuGet paketleri -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.110" />
+    <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.110" />
+
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+    <PackageReference Include="Syncfusion.DocIO.Net.Core" Version="31.1.22" />
+    <PackageReference Include="Syncfusion.DocIORenderer.Net.Core" Version="31.1.22" />
+    <PackageReference Include="Syncfusion.Pdf.Net.Core" Version="31.1.22" />
+    <PackageReference Include="Syncfusion.Licensing" Version="31.1.22" />
+  </ItemGroup>
+
+  <!-- LEXIE READABLE fontlar -->
+  <ItemGroup>
+    <MauiFont Include="Resources\Fonts\LexieReadable-Regular.ttf" Alias="LexieReadable" />
+    <MauiFont Include="Resources\Fonts\LexieReadable-Bold.ttf" Alias="LexieReadableBold" />
+  </ItemGroup>
+  <ItemGroup>
+	  <MauiIcon Include="Resources\AppIcon\appicon.png" />
+  </ItemGroup>
+
+
+
+</Project>

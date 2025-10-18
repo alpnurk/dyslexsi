@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DyslexiaExamFormatter.Maui.MainPage"
+             Title="Disleksi Dostu Sınav Düzenleyici">
+
+  <ContentPage.Resources>
+    <ResourceDictionary>
+      <Style TargetType="Label"><Setter Property="FontFamily" Value="OpenDyslexic"/></Style>
+      <Style TargetType="Entry"><Setter Property="FontFamily" Value="OpenDyslexic"/></Style>
+      <Style TargetType="Editor"><Setter Property="FontFamily" Value="OpenDyslexic"/></Style>
+      <Style TargetType="Button"><Setter Property="FontFamily" Value="OpenDyslexic"/></Style>
+      <Style TargetType="Picker"><Setter Property="FontFamily" Value="OpenDyslexic"/></Style>
+</ResourceDictionary>
+  </ContentPage.Resources>
+
+  <ScrollView>
+  <VerticalStackLayout Padding="16" Spacing="12">
+
+    <HorizontalStackLayout Spacing="8">
+      <Label Text="Girdi (.docx):" VerticalOptions="Center"/>
+      <Entry x:Name="InputEntry" HorizontalOptions="FillAndExpand"/>
+      <Button Text="Seç" Clicked="OnPickDocx"/>
+    </HorizontalStackLayout>
+
+    <HorizontalStackLayout Spacing="8">
+      <Label Text="Çıktı adı:" VerticalOptions="Center"/>
+      <Entry x:Name="OutputNameEntry" Placeholder="ornek_dyslexic.docx" />
+    </HorizontalStackLayout>
+
+    <Frame Padding="12" BorderColor="{DynamicResource Gray200}" >
+      <VerticalStackLayout Spacing="8">
+        <HorizontalStackLayout Spacing="8">
+          <Label Text="Font:" VerticalOptions="Center"/>
+          <Picker x:Name="FontPicker" WidthRequest="180">
+            <Picker.Items>
+              <x:String>OpenDyslexic</x:String>
+              <x:String>OpenDyslexic3</x:String>
+              <x:String>OpenDyslexicAlta</x:String>
+              <x:String>OpenDyslexicMono</x:String>
+            </Picker.Items>
+          </Picker>
+
+          <Label Text="Punto:" VerticalOptions="Center"/>
+          <Picker x:Name="FontSizePicker" WidthRequest="100">
+            <Picker.Items>
+              <x:String>12</x:String>
+              <x:String>13</x:String>
+              <x:String>14</x:String>
+              <x:String>16</x:String>
+            </Picker.Items>
+          </Picker>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Spacing="16">
+          <CheckBox x:Name="CbLineSpacing" IsChecked="True"/>
+          <Label Text="Satır aralığını 1.5x artır" VerticalOptions="Center"/>
+
+          <CheckBox x:Name="CbWordSpacing" IsChecked="True"/>
+          <Label Text="Kelime aralığını artır (yaklaşım)" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Spacing="16">
+          <CheckBox x:Name="CbSplitPara" IsChecked="True"/>
+          <Label Text="Uzun paragrafları böl" VerticalOptions="Center"/>
+
+          <CheckBox x:Name="CbBoxChoices" IsChecked="True"/>
+          <Label Text="(A)(B)(C)(D) şıklarını kutula" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout>
+          <Label Text="Anahtar kelimeler (virgülle)"/>
+          <Editor x:Name="KeywordsEditor" AutoSize="TextChanges" Placeholder="dikkat, tanım, kural"/>
+        </VerticalStackLayout>
+      </VerticalStackLayout>
+    </Frame>
+
+    <Button Text="DÖNÜŞTÜR (DOCX → DOCX)" Clicked="OnTransformDocx" />
+
+    <Editor x:Name="LogBox" AutoSize="TextChanges" Placeholder="Log..." />
+
+  </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>
